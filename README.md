@@ -1,30 +1,21 @@
-<div align="center">
-  <img src="docs/assets/logo.svg" alt="Borderlands SHiFT Vault logo" width="96" />
-  <h1>Borderlands SHiFT Vault</h1>
-  <p><strong>A sleek, Borderlands-themed SHiFT code aggregator for Vault Hunters.</strong></p>
-  <p>
-    <a href="https://github.com/Manaiakalani/borderlands-loot-hub/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Manaiakalani/borderlands-loot-hub/ci.yml?label=CI" alt="CI" /></a>
-    <a href="https://github.com/Manaiakalani/borderlands-loot-hub/releases/latest"><img src="https://img.shields.io/github/v/release/Manaiakalani/borderlands-loot-hub" alt="Latest release" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="MIT License" /></a>
-    <a href="https://manaiakalani.github.io/borderlands-loot-hub/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fmanaiakalani.github.io%2Fborderlands-loot-hub%2F" alt="Live site" /></a>
-  </p>
-  <p>
-    <a href="https://manaiakalani.github.io/borderlands-loot-hub/">Live demo</a>
-    ·
-    <a href="#-features">Features</a>
-    ·
-    <a href="#-getting-started">Getting started</a>
-  </p>
-  <img src="docs/assets/hero.png" alt="Borderlands SHiFT Vault screenshot" width="800" />
-</div>
+# Borderlands SHiFT Vault
 
----
+<img src="docs/assets/hero.png" alt="Borderlands SHiFT Vault screenshot" width="800" />
 
-## 📖 Overview
+SHiFT Vault aggregates and displays SHiFT codes for all Borderlands games, in a Borderlands-inspired dark theme with vault gold accents, so Vault Hunters can find and redeem Golden Keys and other rewards.
+
+**[Open the live vault](https://manaiakalani.github.io/borderlands-loot-hub/)**
+
+<p>
+  <a href="https://github.com/Manaiakalani/borderlands-loot-hub/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Manaiakalani/borderlands-loot-hub/ci.yml?label=CI" alt="CI" /></a>
+  <a href="https://github.com/Manaiakalani/borderlands-loot-hub/releases/latest"><img src="https://img.shields.io/github/v/release/Manaiakalani/borderlands-loot-hub" alt="Latest release" /></a>
+</p>
+
+## Overview
 
 SHiFT Vault is a modern web application that aggregates and displays SHiFT codes for all Borderlands games. Built with React and TypeScript, it features a custom Borderlands-inspired dark theme with vault gold accents, making it easy for Vault Hunters to find and redeem codes for Golden Keys and other rewards.
 
-## 📸 Screenshots
+## Screenshots
 
 <p align="center">
   <img src="docs/screenshots/desktop-hero.png" alt="SHiFT Vault desktop hero with active Borderlands codes" width="720" />
@@ -35,7 +26,7 @@ SHiFT Vault is a modern web application that aggregates and displays SHiFT codes
   <img src="docs/screenshots/mobile-view.png" alt="SHiFT Vault on a phone" width="280" />
 </p>
 
-## ✨ Features
+## Features
 
 - 🎮 **Multi-Game Support** - Codes for BL1, BL2, Pre-Sequel, BL3, BL4, and Tiny Tina's Wonderlands
 - 🔍 **Smart Filtering** - Filter by game and code status (active, expired, unknown)
@@ -49,7 +40,7 @@ SHiFT Vault is a modern web application that aggregates and displays SHiFT codes
 - ♿ **Accessible** - ARIA labels and keyboard navigation support
 - 📱 **Responsive** - Works great on desktop and mobile
 
-## 🎮 Supported Games
+## Supported Games
 
 | Game | Short Code | Theme Color |
 |------|------------|-------------|
@@ -60,7 +51,7 @@ SHiFT Vault is a modern web application that aggregates and displays SHiFT codes
 | Borderlands 4 | BL4 | Green |
 | Tiny Tina's Wonderlands | TTW | Pink |
 
-## 📡 Data Sources
+## Data Sources
 
 Codes are aggregated from multiple trusted sources:
 
@@ -75,7 +66,7 @@ Codes are aggregated from multiple trusted sources:
 > redemption-tested, so no entry claims to be "verified": always confirm on the
 > official SHiFT site.
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -116,7 +107,7 @@ The app will be available at `http://localhost:5173`
 | `npm run test:e2e` | Playwright end-to-end suite |
 | `npm run audit:ci` | Fail on any untriaged production `npm audit` advisory |
 
-## 🏗️ Project Structure
+## Project Structure
 
 ```
 src/
@@ -153,7 +144,7 @@ scripts/
 └── lib/shift-codes-file.mjs     # Shared validation + safe write helper
 ```
 
-## 🎨 Tech Stack
+## Tech Stack
 
 - **Framework:** [React 19](https://react.dev/) with TypeScript
 - **Build Tool:** [Vite 7](https://vitejs.dev/) with esbuild minification
@@ -164,7 +155,7 @@ scripts/
 - **Routing:** React Router DOM (with lazy-loaded routes)
 - **Testing:** Vitest + Testing Library
 
-## ⚡ Performance
+## Performance
 
 - **Code splitting**: Routes lazy-loaded with `React.lazy()` + `Suspense`
 - **Vendor chunking**: React and Radix UI split into cacheable chunks
@@ -173,7 +164,7 @@ scripts/
 - **Capped animation stagger**: Animation delays capped to prevent long delays on large lists
 - **Modern build target**: `esnext` for smaller, more efficient bundles
 
-## 🔧 Configuration
+## Configuration
 
 ### Reddit Auto-Fetch (GitHub Actions)
 
@@ -221,38 +212,28 @@ The Borderlands theme is defined in [src/index.css](src/index.css). Key CSS vari
 }
 ```
 
-## 📋 v1.5.0 Updates (November 2026)
+## v1.5.0 Updates (November 2026)
 
 - Added the November 11 SHiFT code `S6RJJ-6THZT-BJJTJ-TB3JT-R995J` (5 keys, every Borderlands game and Tiny Tina's Wonderlands, expires November 17, 2026).
 - Filed the 100-million-sales code under Borderlands 1, 2, The Pre-Sequel, 3, and 4, and set its expiry to November 16, 2026.
 - Filled game-filter gaps for the September multi-game key codes, the expired November 4 drops, 14 Borderlands 1 keys from MentalMars, and 4 Pre-Sequel PC keys.
 
-## 📋 v1.4.0 Updates (August 2026)
+## v1.4.0 Updates (August 2026)
 
 - Forced `nanoid` to **3.3.18**, closing Dependabot alert #41 (`GHSA-2v37-7h3g-55p8`) in production.
 - Landed the open Dependabot backlog (sonner, typescript-eslint, globals, postcss, puppeteer, jest-dom, eslint-plugin-react-refresh, @types/node).
 - Added Open Graph image, sitemap lastmod, screenshots, and grouped future npm Dependabot PRs.
 - Removed a dead React Query vendor chunk that no longer exists in the app.
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📝 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 This project is not affiliated with, endorsed by, or connected to Gearbox Software or 2K Games. Borderlands and SHiFT are trademarks of Gearbox Software. All codes are aggregated from publicly available sources.
 
-## 🔗 Useful Links
+## Useful Links
 
 - [Official SHiFT Website](https://shift.gearboxsoftware.com/rewards) - Redeem your codes here
 - [@Borderlands on Twitter](https://twitter.com/Borderlands) - Official announcements
@@ -263,7 +244,5 @@ This project is not affiliated with, endorsed by, or connected to Gearbox Softwa
 <div align="center">
 
 **Happy Vault Hunting! 🎯**
-
-Made with 💛 for the Borderlands community
 
 </div>
