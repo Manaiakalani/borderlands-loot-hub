@@ -1,19 +1,77 @@
-# Borderlands SHiFT Vault
-
-<img src="docs/assets/hero.png" alt="Borderlands SHiFT Vault screenshot" width="800" />
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo.svg" />
+    <img src="docs/assets/logo-light.svg" alt="Borderlands SHiFT Vault logo" width="96" />
+  </picture>
+  <h1>Borderlands SHiFT Vault</h1>
+  <p><strong>SHiFT codes for the Borderlands games, ready to copy and redeem.</strong></p>
+  <p>
+    <a href="https://github.com/Manaiakalani/borderlands-loot-hub/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Manaiakalani/borderlands-loot-hub/ci.yml?label=CI" alt="CI" /></a>
+    <a href="https://github.com/Manaiakalani/borderlands-loot-hub/releases/latest"><img src="https://img.shields.io/github/v/release/Manaiakalani/borderlands-loot-hub" alt="Latest release" /></a>
+  </p>
+  <p>
+    <a href="https://manaiakalani.github.io/borderlands-loot-hub/">Open the live vault</a> &middot;
+    <a href="#getting-started">Getting started</a> &middot;
+    <a href="#features">Features</a> &middot;
+    <a href="#supported-games">Supported games</a> &middot;
+    <a href="#data-sources">Data sources</a> &middot;
+    <a href="#tech-stack">Tech stack</a>
+  </p>
+  <img src="docs/assets/hero.png" alt="Borderlands SHiFT Vault screenshot" width="800" />
+</div>
 
 SHiFT Vault aggregates and displays SHiFT codes for all Borderlands games, in a Borderlands-inspired dark theme with vault gold accents, so Vault Hunters can find and redeem Golden Keys and other rewards.
-
-**[Open the live vault](https://manaiakalani.github.io/borderlands-loot-hub/)**
-
-<p>
-  <a href="https://github.com/Manaiakalani/borderlands-loot-hub/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Manaiakalani/borderlands-loot-hub/ci.yml?label=CI" alt="CI" /></a>
-  <a href="https://github.com/Manaiakalani/borderlands-loot-hub/releases/latest"><img src="https://img.shields.io/github/v/release/Manaiakalani/borderlands-loot-hub" alt="Latest release" /></a>
-</p>
 
 ## Overview
 
 SHiFT Vault is a modern web application that aggregates and displays SHiFT codes for all Borderlands games. Built with React and TypeScript, it features a custom Borderlands-inspired dark theme with vault gold accents, making it easy for Vault Hunters to find and redeem codes for Golden Keys and other rewards.
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- npm, yarn, or [bun](https://bun.sh/)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/Manaiakalani/borderlands-loot-hub.git
+cd borderlands-loot-hub
+
+# Install dependencies
+npm install
+# or
+bun install
+
+# Start development server
+npm run dev
+# or
+bun dev
+```
+
+The app will be available at `http://localhost:5173`
+
+### Available Scripts
+
+<details>
+<summary><strong>Show all 9 npm scripts</strong></summary>
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server with hot reload |
+| `npm run build` | Build for production |
+| `npm run build:dev` | Build for development |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run test` | Run tests once |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:e2e` | Playwright end-to-end suite |
+| `npm run audit:ci` | Fail on any untriaged production `npm audit` advisory |
+
+</details>
+
 
 ## Screenshots
 
@@ -66,48 +124,10 @@ Codes are aggregated from multiple trusted sources:
 > redemption-tested, so no entry claims to be "verified": always confirm on the
 > official SHiFT site.
 
-## Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- npm, yarn, or [bun](https://bun.sh/)
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/Manaiakalani/borderlands-loot-hub.git
-cd borderlands-loot-hub
-
-# Install dependencies
-npm install
-# or
-bun install
-
-# Start development server
-npm run dev
-# or
-bun dev
-```
-
-The app will be available at `http://localhost:5173`
-
-### Available Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server with hot reload |
-| `npm run build` | Build for production |
-| `npm run build:dev` | Build for development |
-| `npm run preview` | Preview production build locally |
-| `npm run lint` | Run ESLint |
-| `npm run test` | Run tests once |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run test:e2e` | Playwright end-to-end suite |
-| `npm run audit:ci` | Fail on any untriaged production `npm audit` advisory |
-
 ## Project Structure
+
+<details>
+<summary><strong>Show the folder layout</strong></summary>
 
 ```
 src/
@@ -144,6 +164,9 @@ scripts/
 └── lib/shift-codes-file.mjs     # Shared validation + safe write helper
 ```
 
+</details>
+
+
 ## Tech Stack
 
 - **Framework:** [React 19](https://react.dev/) with TypeScript
@@ -168,6 +191,9 @@ scripts/
 
 ### Reddit Auto-Fetch (GitHub Actions)
 
+<details>
+<summary><strong>Show how the daily fetch works</strong></summary>
+
 SHiFT codes are scraped daily from four Borderlands subreddits. No API keys required. Reddit blocks the unauthenticated `.json` endpoint from datacenter IPs and answers a burst of RSS requests with HTTP 429, so the run requests one feed at a time, retries rate limits, and falls through to [Arctic Shift](https://arctic-shift.photon-reddit.com) and then [PullPush.io](https://pullpush.io) when RSS returns nothing.
 
 **Monitored Subreddits:**
@@ -187,6 +213,8 @@ SHiFT codes are scraped daily from four Borderlands subreddits. No API keys requ
   visible rather than looking like a quiet day)
 - Gates every commit behind `tsc`, `eslint`, the full test suite, and a build
 - You can also trigger it manually from Actions tab
+
+</details>
 
 ### Data Refresh Settings
 
@@ -214,16 +242,26 @@ The Borderlands theme is defined in [src/index.css](src/index.css). Key CSS vari
 
 ## v1.5.0 Updates (November 2026)
 
+<details>
+<summary><strong>Show the notes</strong></summary>
+
 - Added the November 11 SHiFT code `S6RJJ-6THZT-BJJTJ-TB3JT-R995J` (5 keys, every Borderlands game and Tiny Tina's Wonderlands, expires November 17, 2026).
 - Filed the 100-million-sales code under Borderlands 1, 2, The Pre-Sequel, 3, and 4, and set its expiry to November 16, 2026.
 - Filled game-filter gaps for the September multi-game key codes, the expired November 4 drops, 14 Borderlands 1 keys from MentalMars, and 4 Pre-Sequel PC keys.
 
+</details>
+
 ## v1.4.0 Updates (August 2026)
+
+<details>
+<summary><strong>Show the notes</strong></summary>
 
 - Forced `nanoid` to **3.3.18**, closing Dependabot alert #41 (`GHSA-2v37-7h3g-55p8`) in production.
 - Landed the open Dependabot backlog (sonner, typescript-eslint, globals, postcss, puppeteer, jest-dom, eslint-plugin-react-refresh, @types/node).
 - Added Open Graph image, sitemap lastmod, screenshots, and grouped future npm Dependabot PRs.
 - Removed a dead React Query vendor chunk that no longer exists in the app.
+
+</details>
 
 ## License
 
