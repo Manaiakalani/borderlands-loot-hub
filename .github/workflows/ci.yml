@@ -3,9 +3,7 @@ name: CI
 # Validate pull requests before they can be merged, and provide the E2E suite that
 # deploy-pages.yml does not run.
 #
-# Note this does NOT gate pushes to main: main is unprotected and the daily scraper
-# pushes to it directly, so deploy-pages.yml (push: main) is what actually guards
-# post-merge code. Keep tsc/lint/test/audit mirrored there.
+# Scheduled updates are proposed on a branch and deploy only after merge.
 on:
   pull_request:
   workflow_dispatch:
