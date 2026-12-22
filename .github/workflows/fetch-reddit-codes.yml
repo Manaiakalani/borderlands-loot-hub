@@ -8,10 +8,10 @@ on:
   # Allow manual trigger
   workflow_dispatch:
 
-# Required for pushing commits back to the repository and dispatching deploy
+# Only publish a review branch. Deployment follows a merge to main.
 permissions:
   contents: write
-  actions: write
+  pull-requests: read
 
 concurrency:
   group: fetch-reddit-codes
@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   fetch-codes:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -49,18 +50,28 @@ jobs:
         run: |
           git diff --quiet src/data/shiftCodes.ts || echo "changes=true" >> $GITHUB_OUTPUT
 
-      - name: Commit and push if changed
-        if: steps.git-check.outputs.changes == 'true'
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add src/data/shiftCodes.ts
-          git commit -m "🎮 Auto-update SHiFT codes from Reddit"
-          git pull --rebase origin main
-          git push
-
-      - name: Trigger deployment
+      - name: Prepare a reviewed update
         if: steps.git-check.outputs.changes == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy-pages.yml --ref main
+        run: |
+          set -euo pipefail
+          # The repository disallows PR creation by GITHUB_TOKEN.
+          # Reuse an existing proposal until it is reviewed.
+          open=$(gh pr list --base main --state open --json headRefName,url \
+            --jq '[.[] | select(.headRefName | startswith("automation/shift-codes-"))][0].url // empty')
+          if [ -n "$open" ]; then
+            echo "Review the pending update before refreshing codes again. $open" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add -- src/data/shiftCodes.ts
+          git commit -m "Refresh SHiFT codes from Reddit" -- src/data/shiftCodes.ts
+          branch="automation/shift-codes-$(git rev-parse HEAD:src/data/shiftCodes.ts)"
+          if ! git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+          echo "[Open a pull request for the validated code update]($url)" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::Open a pull request for review at $url"
