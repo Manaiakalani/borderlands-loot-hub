@@ -8,6 +8,7 @@
   <p>
     <a href="https://github.com/Manaiakalani/borderlands-loot-hub/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Manaiakalani/borderlands-loot-hub/ci.yml?label=CI" alt="CI" /></a>
     <a href="https://github.com/Manaiakalani/borderlands-loot-hub/releases/latest"><img src="https://img.shields.io/github/v/release/Manaiakalani/borderlands-loot-hub" alt="Latest release" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F5B800" alt="MIT License" /></a>
   </p>
   <p>
     <a href="https://manaiakalani.github.io/borderlands-loot-hub/">Open the live vault</a> &middot;
@@ -262,6 +263,14 @@ The Borderlands theme is defined in [src/index.css](src/index.css). Key CSS vari
 - Removed a dead React Query vendor chunk that no longer exists in the app.
 
 </details>
+
+## Contributing
+
+Issues and pull requests are welcome, especially reports of missing or expired codes and new public sources to aggregate.
+
+1. Open an issue or PR with the code, the Borderlands game it belongs to, the reward, and the source URL.
+2. Codes are discovered, never redemption-tested: do not label an entry as "verified" unless you redeemed it yourself.
+3. Run `npx tsc -b --noEmit`, `npm run lint`, `npm test`, and `npm run build` before opening a PR.
 
 ## License
 
