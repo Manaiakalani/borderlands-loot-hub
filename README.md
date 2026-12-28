@@ -114,7 +114,7 @@ The app will be available at `http://localhost:5173`
 
 Codes are aggregated from multiple trusted sources:
 
-- **[MentalMars.com](https://mentalmars.com)** - Comprehensive SHiFT code database (manual import)
+- **[MentalMars.com](https://mentalmars.com)** - SHiFT code database (manual import)
 - **[r/Borderlandsshiftcodes](https://reddit.com/r/Borderlandsshiftcodes)** - Community-sourced codes from Reddit
 - **[r/Borderlands4](https://reddit.com/r/Borderlands4)** - Borderlands 4 community
 - **[r/Borderlands](https://reddit.com/r/Borderlands)** - Main Borderlands subreddit
